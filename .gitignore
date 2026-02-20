@@ -1,0 +1,82 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+pip-wheel-metadata/
+share/python-wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# Virtual environments
+venv/
+ENV/
+env/
+.venv
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Conda
+.conda/
+
+# Model files and large data
+*.pth
+*.pt
+*.ckpt
+weights/
+model_checkpoints/
+
+# Data and outputs
+input_images/
+outputs/
+captured_images/
+test_data/
+
+# Logs
+*.log
+logs/
+
+# Temporary files
+*.tmp
+*.temp
+.cache/
+
+# Test coverage
+.coverage
+htmlcov/
+.pytest_cache/
+
+# Dataset files (if any)
+data/
+*.zip
+*.tar.gz
+
+# ROS build outputs
+build/
+devel/
+install/
+
+# Environment files
+.env
+.env.local
