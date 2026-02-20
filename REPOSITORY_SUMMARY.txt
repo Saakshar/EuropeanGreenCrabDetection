@@ -221,13 +221,13 @@ MATEROV-EuropeanGreenCrabDetection/
 **Step 2: Push Your Code**
 ```bash
 cd "c:\Users\PATEL\OneDrive\Desktop\MATEROV-AI_Imaging"
-git remote add origin https://github.com/MATEROV/MATEROV-EuropeanGreenCrabDetection.git
+git remote add origin https://github.com/Saakshar/MATEROV-EuropeanGreenCrabDetection.git
 git branch -M main
 git push -u origin main
 ```
 
 **Step 3: Share**
-- URL: `https://github.com/MATEROV/MATEROV-EuropeanGreenCrabDetection`
+- URL: `https://github.com/Saakshar/MATEROV-EuropeanGreenCrabDetection`
 - Share in AI/ML communities
 - Post in ecology forums
 - Link from your website

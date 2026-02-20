@@ -49,7 +49,7 @@ MATEROV-EuropeanGreenCrabDetection/
 cd "c:\Users\PATEL\OneDrive\Desktop\MATEROV-AI_Imaging"
 
 # Add GitHub as remote (replace USERNAME with your actual GitHub username)
-git remote add origin https://github.com/MATEROV/MATEROV-EuropeanGreenCrabDetection.git
+git remote add origin https://github.com/Saakshar/MATEROV-EuropeanGreenCrabDetection.git
 
 # Rename branch to main (GitHub convention)
 git branch -M main
@@ -60,7 +60,7 @@ git push -u origin main
 
 ### 3. Verify on GitHub
 
-Visit: https://github.com/MATEROV/MATEROV-EuropeanGreenCrabDetection
+Visit: https://github.com/Saakshar/MATEROV-EuropeanGreenCrabDetection
 
 You should see:
 - ✅ All project files

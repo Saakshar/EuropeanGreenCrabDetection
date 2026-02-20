@@ -30,7 +30,7 @@ Perfect for ecological monitoring, invasive species tracking, and research appli
 
 ### 1. Clone Repository
 ```bash
-git clone https://github.com/MATEROV/MATEROV-EuropeanGreenCrabDetection.git
+git clone https://github.com/Saakshar/MATEROV-EuropeanGreenCrabDetection.git
 cd MATEROV-EuropeanGreenCrabDetection
 ```
 
@@ -333,7 +333,7 @@ For production systems:
 ## 📞 Contact
 
 **Project**: MATEROV European Green Crab Detection  
-**Repository**: https://github.com/MATEROV/MATEROV-EuropeanGreenCrabDetection  
+**Repository**: https://github.com/Saakshar/MATEROV-EuropeanGreenCrabDetection  
 **Issues**: [GitHub Issues](../../issues)
 
 ---

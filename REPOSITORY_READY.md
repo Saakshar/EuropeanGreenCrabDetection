@@ -336,14 +336,14 @@ Your GitHub repository `MATEROV-EuropeanGreenCrabDetection` is now:
 
 ```bash
 cd "c:\Users\PATEL\OneDrive\Desktop\MATEROV-AI_Imaging"
-git remote add origin https://github.com/MATEROV/MATEROV-EuropeanGreenCrabDetection.git
+git remote add origin https://github.com/Saakshar/MATEROV-EuropeanGreenCrabDetection.git
 git branch -M main
 git push -u origin main
 ```
 
 Then visit your repo at:
 ```
-https://github.com/MATEROV/MATEROV-EuropeanGreenCrabDetection
+https://github.com/Saakshar/MATEROV-EuropeanGreenCrabDetection
 ```
 
 ---
