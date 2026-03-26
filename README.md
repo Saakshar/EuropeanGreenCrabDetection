@@ -1,343 +1,116 @@
-# MATEROV European Green Crab Detection
+# European Green Crab Detector
 
-[![Python 3.10+](https://img.shields.io/badge/Python-3.10+-blue.svg)](https://www.python.org/downloads/)
-[![License: Apache 2.0](https://img.shields.io/badge/License-Apache%202.0-green.svg)](LICENSE)
-[![Status: Production Ready](https://img.shields.io/badge/Status-Production%20Ready-brightgreen.svg)]()
+This repository contains a YOLO-based European Green Crab (EGC) detector with:
+1. Image inference
+2. Model training
+3. ROS2 streaming inference
 
-A deep learning-powered object detection system for automatically detecting and localizing European green crabs (*Carcinus maenas*) in images. Built with **GroundingDINO** (SwinT OGC) for high-accuracy detections on CPU hardware.
+Primary entrypoint:
+`green_crab_ws/src/GroundingDINO/green_crab_only.py`
 
-## 🎯 Overview
+## 1. New System Setup
 
-This repository provides an end-to-end solution for:
-- **Automated crab detection** in images using state-of-the-art vision models
-- **Portable inference** (CPU-based, no GPU required)
-- **Batch processing** with automatic bounding box annotation
-- **Cross-platform support** (Windows, macOS, Linux)
+### Prerequisites
+1. Python 3.11 (recommended for ROS2 Python compatibility)
+2. Conda (recommended) or venv
+3. ROS2 (optional, only needed for ROS mode)
 
-Perfect for ecological monitoring, invasive species tracking, and research applications.
+### Environment Setup
 
-## 📦 Key Features
-
-✅ **Pre-trained Model** - GroundingDINO SwinT OGC weights included (662MB)  
-✅ **CPU Inference** - Works on standard laptops without GPU  
-✅ **Portable** - No complex pip installs, runs on any device with Python  
-✅ **Production Ready** - Comprehensive testing and error handling  
-✅ **Easy to Use** - Simple folder-based workflow (input → detect → output)  
-✅ **Fully Tested** - 5-part validation test suite included  
-✅ **Well Documented** - Complete setup and usage guides  
-
-## 🚀 Quick Start
-
-### 1. Clone Repository
 ```bash
-git clone https://github.com/Saakshar/MATEROV-EuropeanGreenCrabDetection.git
-cd MATEROV-EuropeanGreenCrabDetection
-```
-
-### 2. Install Dependencies
-```bash
-# Create conda environment
-conda create -n green_crab python=3.11
+conda create -n green_crab python=3.11 -y
 conda activate green_crab
-
-# Install requirements
 pip install -r green_crab_ws/requirements.txt
 ```
 
-### 3. Run Detection
-```bash
-# On Windows
-set KMP_DUPLICATE_LIB_OK=TRUE
-python green_crab_detector/detect.py
-
-# On macOS/Linux
-export KMP_DUPLICATE_LIB_OK=TRUE
-python green_crab_detector/detect.py
-```
-
-### 4. View Results
-- **Input images**: Place in `green_crab_detector/input_images/`
-- **Output images**: Check `green_crab_detector/outputs/`
-
-📖 **Full documentation**: See [green_crab_detector/README.md](green_crab_detector/README.md)
-
-## 📋 System Requirements
-
-| Requirement | Specification |
-|-------------|---------------|
-| **Python** | 3.10 or higher |
-| **RAM** | 4GB minimum (8GB recommended) |
-| **Storage** | 2GB for dependencies + weights |
-| **OS** | Windows, macOS, Linux |
-| **GPU** | Not required (CPU inference) |
-
-## 🏗️ Project Structure
-
-```
-MATEROV-EuropeanGreenCrabDetection/
-├── green_crab_detector/           # Main detection application
-│   ├── detect.py                  # Entry point for detection
-│   ├── test_portability.py        # Validation test suite (5 tests)
-│   ├── README.md                  # Detailed usage guide
-│   ├── input_images/              # Place your images here
-│   └── outputs/                   # Results saved here
-│
-├── green_crab_ws/                 # ROS workspace (optional)
-│   ├── src/
-│   │   ├── GroundingDINO/         # Local model clone
-│   │   └── green_crab_detector/
-│   │       └── model/
-│   │           ├── groundingdino_config.py
-│   │           └── groundingdino_weights.pth (662MB)
-│   ├── requirements.txt           # Python dependencies
-│   └── README.md                  # ROS-specific docs
-│
-├── .gitignore
-├── LICENSE
-└── README.md                      # This file
-```
-
-## 🔧 Installation & Setup
-
-### Detailed Setup Instructions
-
-#### Option 1: Conda (Recommended)
-```bash
-# Create environment
-conda create -n green_crab python=3.11
-conda activate green_crab
-
-# Install dependencies
-cd MATEROV-EuropeanGreenCrabDetection
-pip install -r green_crab_ws/requirements.txt
-
-# Verify installation
-python green_crab_detector/test_portability.py
-```
-
-#### Option 2: Virtual Environment (venv)
-```bash
-# Create environment
-python -m venv venv
-
-# Activate (Windows)
-venv\Scripts\activate
-
-# Activate (macOS/Linux)
-source venv/bin/activate
-
-# Install dependencies
-pip install -r green_crab_ws/requirements.txt
-```
-
-## 💻 Usage Guide
-
-### Basic Workflow
-
-1. **Prepare images**
-   ```bash
-   mkdir green_crab_detector/input_images
-   # Copy your .jpg, .png files here
-   ```
-
-2. **Run detection**
-   ```bash
-   set KMP_DUPLICATE_LIB_OK=TRUE  # Windows
-   python green_crab_detector/detect.py
-   ```
-
-3. **Check results**
-   - Annotated images in `green_crab_detector/outputs/`
-   - Red bounding boxes show detected crabs
-   - Text overlay: "Crabs: N" (total count)
-
-### Example
+### Verify Installation
 
 ```bash
-$ python green_crab_detector/detect.py
-
-Processing image: harbor_crabs.jpg
-Detected 5 crabs with confidence scores: 0.89, 0.92, 0.85, 0.88, 0.91
-✓ Saved annotated image to outputs/harbor_crabs.jpg
-
-Processing image: beach_scan.png
-Detected 2 crabs with confidence scores: 0.94, 0.87
-✓ Saved annotated image to outputs/beach_scan.png
-
-Total: 2 images processed, 7 crabs detected
+python green_crab_ws/src/GroundingDINO/green_crab_only.py doctor --strict --ros
 ```
 
-## 🧪 Testing
-
-Run the comprehensive test suite to verify everything works:
+If ROS is not installed on this machine, run:
 
 ```bash
-set KMP_DUPLICATE_LIB_OK=TRUE
-python green_crab_detector/test_portability.py
+python green_crab_ws/src/GroundingDINO/green_crab_only.py doctor --strict --no-ros
 ```
 
-**Tests include:**
-1. ✅ Path Resolution - Config/weights file discovery
-2. ✅ GroundingDINO Import - Local model clone injection
-3. ✅ Model Loading - Weights & architecture compatibility
-4. ✅ Detection Pipeline - End-to-end inference
-5. ✅ Output Handling - Folder creation and writability
+## 2. Run Inference (Images)
 
-Expected output:
-```
-===== TEST SUMMARY =====
-[PASS] Path Resolution
-[PASS] GroundingDINO Import
-[PASS] Model Loading
-[PASS] Detection Pipeline
-[PASS] Output Handling
+1. Put input images in `green_crab_ws/src/GroundingDINO/input_image/`
+2. Run:
 
-Total: 5/5 passed
-[SUCCESS] All tests passed! Project is ready for deployment.
-```
-
-## 📊 Model Information
-
-**GroundingDINO SwinT OGC (v0.1.0-alpha)**
-
-| Property | Details |
-|----------|---------|
-| **Architecture** | Swin Transformer backbone with grounding head |
-| **Backbone** | SwinT (Small) |
-| **Training Data** | Large-scale vision-language datasets |
-| **Inference** | CPU-based, ~2-5 sec per image |
-| **Weights** | 662MB (pre-trained, ready to use) |
-| **Prompt** | "European green crab" |
-
-### Performance
-
-- **Latency**: 2-5 seconds per image (varies by CPU)
-- **Memory**: 2-3GB during inference
-- **Best Practice**: High-res images (1080p+) with visible crabs
-- **Confidence**: Returns 0.0-1.0 scores (higher = more confident)
-
-## 🔍 Troubleshooting
-
-### Common Issues
-
-**"ModuleNotFoundError: No module named 'torch'"**
 ```bash
-conda activate green_crab  # Ensure environment is active
-pip install -r green_crab_ws/requirements.txt
+python green_crab_ws/src/GroundingDINO/green_crab_only.py infer --conf 0.35 --iou 0.45
 ```
 
-**KMP_DUPLICATE_LIB_OK warning**
+Outputs:
+1. Annotated images: `green_crab_ws/src/GroundingDINO/output_image/`
+2. Detection JSON: `green_crab_ws/src/GroundingDINO/imported_data_detections.json`
+
+## 3. Train Model (Imported Data Only)
+
+Training must use data prepared from imported_data only.
+
+Step 1: build YOLO dataset from imported_data export:
+
+python green_crab_ws/src/GroundingDINO/prepare_imported_data_yolo.py --imported-dir imported_data --json 2D-on-2D_annotations_export.json --out imported_yolo_dataset --force
+
+Step 2: train from generated imported-data YAML:
+
+python green_crab_ws/src/GroundingDINO/green_crab_only.py train --data green_crab_ws/src/GroundingDINO/imported_yolo_dataset/data.yaml --epochs 120 --imgsz 960 --batch 8 --device 0
+
+For CPU-only training, use --device cpu and reduce batch size if needed.
+
+Deploy latest trained best weights into runtime location:
+
 ```bash
-# Set environment variable before running:
-set KMP_DUPLICATE_LIB_OK=TRUE        # Windows
-export KMP_DUPLICATE_LIB_OK=TRUE    # macOS/Linux
+python green_crab_ws/src/GroundingDINO/green_crab_only.py deploy
 ```
 
-**No detections in output**
-- Verify image quality (high-res preferred)
-- Check lighting (avoid very dark images)
-- Ensure crabs are visible in image
-- Try test images first
+## 4. ROS2 Compatibility and Run
 
-📖 **Full troubleshooting guide**: [green_crab_detector/README.md](green_crab_detector/README.md#troubleshooting)
+The detector supports native ROS2 mode in the same entrypoint.
 
-## 📁 File Descriptions
+### ROS2 Topics
+1. Input image topic: `/camera/image_raw`
+2. Output annotated image topic: `/egc/image_annotated`
+3. Output JSON detections topic: `/egc/detections_json`
+4. Output vision messages topic: `/egc/detections_2d`
 
-### Core Files
+### Run ROS2 Detector (direct command)
 
-| File | Purpose |
-|------|---------|
-| `green_crab_detector/detect.py` | Main detection script - entry point for users |
-| `green_crab_detector/test_portability.py` | 5-part validation test suite |
-| `green_crab_ws/requirements.txt` | Python package dependencies |
-| `green_crab_ws/src/GroundingDINO/` | Local clone of GroundingDINO model |
+```bash
+python green_crab_ws/src/GroundingDINO/green_crab_only.py ros2 \
+  --input-topic /camera/image_raw \
+  --output-topic /egc/image_annotated \
+  --detections-topic /egc/detections_json \
+  --detections2d-topic /egc/detections_2d
+```
 
-### Model Files
+### Run ROS2 Detector (Windows helper script)
 
-| File | Size | Purpose |
-|------|------|---------|
-| `groundingdino_config.py` | ~2KB | Model architecture config |
-| `groundingdino_weights.pth` | 662MB | Pre-trained model weights |
+PowerShell:
 
-## 🤝 Contributing
+```powershell
+$env:ROS2_SETUP_PATH = "C:\dev\ros2_jazzy\setup.ps1"
+powershell -ExecutionPolicy Bypass -File green_crab_ws/src/GroundingDINO/ros2/run_detector_ros2.ps1
+```
 
-Contributions welcome! Areas for improvement:
-- [ ] GPU support (CUDA acceleration)
-- [ ] Multi-GPU batch inference
-- [ ] Real-time video stream detection
-- [ ] Web UI for detection
-- [ ] Advanced filtering/post-processing
-- [ ] Additional model variants
+## 5. Minimal Project Structure
 
-## 📝 License
+Required runtime/training assets:
+1. `green_crab_ws/requirements.txt`
+2. `green_crab_ws/src/GroundingDINO/green_crab_only.py`
+3. `green_crab_ws/src/GroundingDINO/weights/egc_yolov8.pt`
+4. `green_crab_ws/src/GroundingDINO/input_image/`
+5. `green_crab_ws/src/GroundingDINO/output_image/`
+6. `green_crab_ws/src/GroundingDINO/imported_data/` and a YOLO data.yaml generated from it (for training)
+7. `green_crab_ws/src/GroundingDINO/ros2/` (for ROS workflows)
 
-This project is licensed under the **Apache License 2.0** - see [LICENSE](LICENSE) file for details.
+## 6. Notes
 
-GroundingDINO is licensed under Apache 2.0 by IDEA Research.
-
-## 📚 References
-
-**Academic Papers:**
-- [GroundingDINO: Marrying DINO with Grounded Pre-Training for Open-Set Object Detection](https://arxiv.org/abs/2303.05499)
-- Bertasius et al. (2023) - IDEA Research Lab
-
-**Related Projects:**
-- [GroundingDINO GitHub](https://github.com/IDEA-Research/GroundingDINO)
-- [DINO: DETR with Improved DeNoising Anchor Boxes](https://arxiv.org/abs/2203.03605)
-
-## 🎓 Biological Context
-
-**European Green Crab** (*Carcinus maenas*) is an invasive species in many regions. Automated detection assists with:
-- Population monitoring
-- Early warning systems
-- Research data collection
-- Ecological impact assessment
-
-## 💬 Support & Questions
-
-- **Issues**: Open a GitHub Issue for bugs and feature requests
-- **Discussions**: Use GitHub Discussions for questions
-- **Documentation**: Check [green_crab_detector/README.md](green_crab_detector/README.md) for detailed usage
-- **Tests**: Run `python green_crab_detector/test_portability.py` to diagnose issues
-
-## 🚀 Deployment
-
-### Deploy on New Device
-
-1. Clone repository
-2. Install Python 3.10+
-3. Create conda environment and install requirements
-4. Run test suite to verify: `python green_crab_detector/test_portability.py`
-5. Place images in `input_images/`, run `detect.py`
-
-### Production Use
-
-For production systems:
-- Batch process via scripts or job schedulers
-- Monitor logs for errors
-- Set up automated backups
-- Use version control for tracking outputs
-
-## 🎯 Roadmap
-
-- [x] Core detection pipeline
-- [x] Comprehensive documentation
-- [x] Test suite
-- [x] GitHub repository
-- [ ] Docker container support
-- [ ] REST API endpoint
-- [ ] Web dashboard
-- [ ] Model optimization (quantization, pruning)
-- [ ] Video stream support
-
-## 📞 Contact
-
-**Project**: MATEROV European Green Crab Detection  
-**Repository**: https://github.com/Saakshar/MATEROV-EuropeanGreenCrabDetection  
-**Issues**: [GitHub Issues](../../issues)
-
----
-
-**Built with ❤️ for ecological research and invasive species monitoring.**
-
-Last updated: February 2026 | Status: Production Ready ✅
+1. For ROS2 on Windows, ensure your ROS distro and Python ABI match (Python 3.11 recommended).
+2. If vision_msgs is unavailable, ROS mode still runs and publishes JSON detections.
+3. Training/validation dataset defaults point to imported_yolo_dataset generated from imported_data.
+4. imported_data must exist at green_crab_ws/src/GroundingDINO/imported_data with export JSON plus image files.

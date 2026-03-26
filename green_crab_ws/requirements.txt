@@ -10,3 +10,5 @@ supervision>=0.22.0
 pycocotools
 requests
 Pillow
+ultralytics>=8.2.0
+PyYAML
